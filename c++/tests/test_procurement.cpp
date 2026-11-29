@@ -51,3 +51,13 @@ TEST(ProcurementSystemTest, TestFilterConditionsMet) {
     EXPECT_TRUE(std::find(met.begin(), met.end(), c1) != met.end());
     EXPECT_TRUE(std::find(met.begin(), met.end(), c3) != met.end());
 }
+
+TEST(ProcurementSystemTest, FormSubmit) {
+    Question q_dept("q1", "What department?", QuestionFormat::SHORT_ANSWER);
+    Form form("f1", {q_dept});
+
+    EXPECT_FALSE(form.is_submitted());
+    bool result = form.submit();
+    EXPECT_TRUE(result);
+    EXPECT_TRUE(form.is_submitted());
+}

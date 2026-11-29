@@ -10,11 +10,13 @@ class Question:
         text: str,
         question_format: QuestionFormat,
         options: Optional[List[str]] = None,
+        condition: Optional[Any] = None,
     ):
         self.question_id: str = question_id
         self.text: str = text
         self.question_format: QuestionFormat = question_format
         self.options: List[str] = options or []
+        self.condition: Optional[Any] = condition
 
     def __repr__(self) -> str:
         return f"<Question id={self.question_id!r} format={self.question_format.value}>"
@@ -40,6 +42,7 @@ class Form:
         self.form_id: str = form_id
         self._questions: Dict[str, Question] = {}
         self._answers: Dict[str, Answer] = {}
+        self.is_submitted: bool = False
 
         if questions:
             for q in questions:
@@ -47,6 +50,10 @@ class Form:
         if answers:
             for a in answers:
                 self.submit_answer(a)
+
+    def submit(self) -> bool:
+        self.is_submitted = True
+        return True
 
     def add_question(self, question: Question) -> None:
         self._questions[question.question_id] = question

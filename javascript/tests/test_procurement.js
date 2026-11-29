@@ -65,11 +65,22 @@ function testFilterConditionsMet() {
   assert(met.includes(c3));
 }
 
+function testFormSubmit() {
+  const qDept = new Question("q1", "What department?", QuestionFormat.SHORT_ANSWER);
+  const form = new Form("f1", [qDept]);
+
+  assert.strictEqual(form.isSubmitted, false);
+  const result = form.submit();
+  assert.strictEqual(result, true);
+  assert.strictEqual(form.isSubmitted, true);
+}
+
 function runTests() {
   const tests = [
     { name: "test_get_question_utility", fn: testGetQuestionUtility },
     { name: "test_evaluate_condition", fn: testEvaluateCondition },
     { name: "test_filter_conditions_met", fn: testFilterConditionsMet },
+    { name: "test_form_submit", fn: testFormSubmit },
   ];
 
   for (const t of tests) {

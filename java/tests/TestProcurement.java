@@ -56,4 +56,12 @@ public class TestProcurement {
         assertTrue(met.contains(c1));
         assertTrue(met.contains(c3));
     }
+
+    @Test
+    public void testFormSubmit() {
+        assertFalse(form.isSubmitted());
+        boolean result = form.submit();
+        assertTrue(result);
+        assertTrue(form.isSubmitted());
+    }
 }

@@ -4,8 +4,11 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include <memory>
 
 namespace procurement {
+
+class Condition;
 
 class Question {
 public:
@@ -13,8 +16,13 @@ public:
     std::string text;
     QuestionFormat question_format;
     std::vector<std::string> options;
+    std::shared_ptr<Condition> condition;
 
-    Question(std::string id, std::string q_text, QuestionFormat format, std::vector<std::string> opts = {});
+    Question(std::string id,
+             std::string q_text,
+             QuestionFormat format,
+             std::vector<std::string> opts = {},
+             std::shared_ptr<Condition> cond = nullptr);
 };
 
 class Answer {
@@ -31,6 +39,7 @@ private:
     std::string form_id_;
     std::unordered_map<std::string, Question> questions_;
     std::unordered_map<std::string, Answer> answers_;
+    bool is_submitted_{false};
 
 public:
     explicit Form(std::string form_id,
@@ -42,6 +51,8 @@ public:
     void submit_answer(const Answer& answer);
     const Question* get_question(const std::string& question_id) const;
     const Answer* get_answer(const std::string& question_id) const;
+    bool is_submitted() const;
+    bool submit();
 };
 
 } // namespace procurement

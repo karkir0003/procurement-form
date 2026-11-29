@@ -46,6 +46,12 @@ class TestProcurementSystem(unittest.TestCase):
         self.assertIn(c1, met)
         self.assertIn(c3, met)
 
+    def test_form_submit(self):
+        self.assertFalse(self.form.is_submitted)
+        result = self.form.submit()
+        self.assertTrue(result)
+        self.assertTrue(self.form.is_submitted)
+
 
 if __name__ == "__main__":
     unittest.main()

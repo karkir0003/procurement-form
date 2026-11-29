@@ -2,11 +2,16 @@
 
 namespace procurement {
 
-Question::Question(std::string id, std::string q_text, QuestionFormat format, std::vector<std::string> opts)
+Question::Question(std::string id,
+                   std::string q_text,
+                   QuestionFormat format,
+                   std::vector<std::string> opts,
+                   std::shared_ptr<Condition> cond)
     : question_id(std::move(id)),
       text(std::move(q_text)),
       question_format(format),
-      options(std::move(opts)) {}
+      options(std::move(opts)),
+      condition(std::move(cond)) {}
 
 Answer::Answer(std::string a_id, std::string q_id, std::string val)
     : answer_id(std::move(a_id)),
@@ -51,6 +56,15 @@ const Answer* Form::get_answer(const std::string& question_id) const {
         return &(it->second);
     }
     return nullptr;
+}
+
+bool Form::is_submitted() const {
+    return is_submitted_;
+}
+
+bool Form::submit() {
+    is_submitted_ = true;
+    return true;
 }
 
 } // namespace procurement

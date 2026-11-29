@@ -8,6 +8,7 @@ public class Form {
     private final String formId;
     private final Map<String, Question> questions = new HashMap<>();
     private final Map<String, Answer> answers = new HashMap<>();
+    private boolean isSubmitted = false;
 
     public Form(String formId) {
         this.formId = formId;
@@ -45,5 +46,14 @@ public class Form {
 
     public Answer getAnswer(String questionId) {
         return answers.get(questionId);
+    }
+
+    public boolean isSubmitted() {
+        return isSubmitted;
+    }
+
+    public boolean submit() {
+        this.isSubmitted = true;
+        return true;
     }
 }

@@ -1,11 +1,12 @@
 const { QuestionFormat } = require("./enums");
 
 class Question {
-  constructor(questionId, text, questionFormat, options = []) {
+  constructor(questionId, text, questionFormat, options = [], condition = null) {
     this.questionId = questionId;
     this.text = text;
     this.questionFormat = questionFormat;
     this.options = options || [];
+    this.condition = condition;
   }
 
   toString() {
@@ -30,6 +31,7 @@ class Form {
     this.formId = formId;
     this._questions = new Map();
     this._answers = new Map();
+    this.isSubmitted = false;
 
     if (questions) {
       for (const q of questions) {
@@ -41,6 +43,11 @@ class Form {
         this.submitAnswer(a);
       }
     }
+  }
+
+  submit() {
+    this.isSubmitted = true;
+    return true;
   }
 
   addQuestion(question) {
